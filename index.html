@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Defender</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        canvas {
+            border: 2px solid #0f0;
+            background-color: #000;
+        }
+        #game-start-screen, #game-over-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            z-index: 100;
+            border: 2px solid #0f0;
+        }
+        #game-start-screen h1, #game-over-screen h1 {
+            color: #0f0;
+            margin-bottom: 20px;
+        }
+        #game-start-screen button, #game-over-screen button {
+            background-color: #0f0;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+        }
+        #game-start-screen button:hover, #game-over-screen button:hover {
+            background-color: #0a0;
+        }
+        #final-score {
+            font-size: 1.2em;
+            margin-top: 15px;
+            color: #ff0;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+    <div id="game-start-screen">
+        <h1>Space Defender</h1>
+        <button id="startGameButton">شروع بازی</button>
+        <button id="instructionsButton">راهنما</button>
+    </div>
+
+    <div id="game-over-screen" style="display: none;">
+        <h1>بازی تمام شد!</h1>
+        <p id="final-score"></p>
+        <button id="restartGameButton">بازی مجدد</button>
+        <button id="exitGameButton">خروج</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
